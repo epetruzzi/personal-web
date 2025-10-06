@@ -1,103 +1,182 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState, useEffect, useMemo } from "react";
+import { useTheme } from "next-themes";
+import { useAppStore } from "@/lib/store";
+import { Reveal, HoverLift } from "@/components/anim";
+import { useRouter } from "next/navigation";
+
+export default function WelcomePage() {
+  const router = useRouter();
+  const [input, setInput] = useState("");
+  const [touchedName, setTouchedName] = useState(false);
+  const [touchedMode, setTouchedMode] = useState(false);
+
+  const { setTheme, theme } = useTheme();
+  const { name, setName, mode, setMode } = useAppStore();
+
+  useEffect(() => {
+    if (name) setInput(name);
+  }, [name]);
+
+  const displayName = useMemo(() => input.trim(), [input]);
+  const ready = Boolean(displayName && mode);
+
+  const choosePath = (m: "sober" | "neon") => {
+    setTouchedMode(true);
+    setMode(m);
+    setTheme(m);
+  };
+
+  const handleStart = () => {
+    // Marcar campos y validar
+      if (!displayName) setTouchedName(true);
+  if (!mode) setTouchedMode(true);
+  if (!displayName || !mode) return;
+
+  setName(displayName);
+  router.push("/home");
+  };
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="relative grid min-h-dvh place-items-center overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-40"
+        style={{
+          background:
+            theme === "neon"
+              ? "radial-gradient(600px circle at 50% 30%, color-mix(in oklab, var(--accent) 15%, transparent), transparent 50%), radial-gradient(800px circle at 80% 70%, color-mix(in oklab, #00ffff 8%, transparent), transparent 50%)"
+              : "radial-gradient(600px circle at 50% 30%, color-mix(in oklab, var(--accent) 8%, transparent), transparent 50%)",
+          filter: "blur(10px)",
+        }}
+      />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      <div className="relative w-full max-w-3xl px-6 text-center">
+        <Reveal>
+          <p className="mx-auto min-h-[2rem] max-w-[min(85vw,38ch)] text-lg md:text-xl font-medium text-foreground/90">
+            {displayName ? (
+              <>
+                Gracias&nbsp;
+                <span className="font-semibold accent drop-shadow-sm">{displayName}</span>
+                &nbsp;por visitar mi sitio web.
+              </>
+            ) : (
+              "\u00A0"
+            )}
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.06}>
+          <h1 className="mt-1 text-4xl md:text-5xl font-semibold leading-[1.1] text-balance">
+            Ingresá tu nombre y disfruta una <span className="accent">experiencia personalida</span>
+          </h1>
+        </Reveal>
+
+        <Reveal delay={0.12}>
+          <p className="mt-4 text-sm md:text-base text-muted">
+            Ingresá tu nombre y elegí cómo querés vivir el recorrido.
+          </p>
+        </Reveal>
+
+        {/* INPUT NOMBRE */}
+        <Reveal delay={0.16}>
+          <div className="mt-8 mx-auto max-w-md text-left">
+            <div className="relative">
+              <input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onBlur={() => setTouchedName(true)}
+                placeholder="Tu nombre"
+                aria-invalid={touchedName && !displayName}
+                aria-describedby="name-help"
+                className="w-full rounded-2xl border border-black/10 bg-white/90 px-4 py-3 text-black outline-none focus:ring-2 ring-offset-0 focus:ring-accent"
+              />
+            </div>
+
+            <p
+              id="name-help"
+              className={`mt-2 text-xs ${touchedName && !displayName ? "text-red-500" : "text-muted"}`}
+              aria-live="polite"
+            >
+              {touchedName && !displayName ? "Escribí tu nombre para continuar." : "Podés cambiarlo más adelante."}
+            </p>
+          </div>
+        </Reveal>
+
+        {/* ELECCIÓN DE MODO */}
+        <Reveal delay={0.24}>
+          <div className="mt-6 flex flex-col items-center gap-3">
+            <div className="flex flex-row items-center justify-center gap-4">
+              <HoverLift>
+                <button
+                  type="button"
+                  className={`btn btn-white ${mode === "sober" ? "ring-2 ring-accent" : ""}`}
+                  onClick={() => choosePath("sober")}
+                  aria-pressed={mode === "sober"}
+                  aria-label="Elegir estilo Clásica"
+                >
+                  Clásica
+                </button>
+              </HoverLift>
+
+              <HoverLift>
+                <button
+                  type="button"
+                  className={`btn btn-black ${mode === "neon" ? "ring-2 ring-accent" : ""}`}
+                  onClick={() => choosePath("neon")}
+                  aria-pressed={mode === "neon"}
+                  aria-label="Elegir estilo Moderna"
+                >
+                  Moderna
+                </button>
+              </HoverLift>
+            </div>
+
+            <p
+              className={`text-xs ${touchedMode && !mode ? "text-red-500" : "text-muted"}`}
+              aria-live="polite"
+            >
+              {touchedMode && !mode ? "Elegí un estilo para continuar." : "Podés cambiar el estilo después."}
+            </p>
+          </div>
+        </Reveal>
+
+        {/* CTA: INICIAR VIAJE (solo aparece cuando está listo) */}
+        <Reveal delay={0.30}>
+          <div className="mt-8">
+            {ready ? (
+              <HoverLift>
+                <button
+                  className="btn btn-primary px-6 py-3 rounded-2xl"
+                  onClick={handleStart}
+                  aria-label="Iniciar viaje"
+                >
+                  Iniciar viaje
+                </button>
+              </HoverLift>
+            ) : (
+              <button
+                className="btn px-6 py-3 rounded-2xl opacity-60 cursor-not-allowed"
+                onClick={() => {
+                  // si hacen click igual, marcamos qué falta
+                  if (!displayName) setTouchedName(true);
+                  if (!mode) setTouchedMode(true);
+                }}
+                aria-disabled="true"
+              >
+                Iniciar viaje
+              </button>
+            )}
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.36}>
+          <p className="mt-6 text-xs text-muted">
+            *Las animaciones serán iguales en ambos. Luego podrás activar música con controles.
+          </p>
+        </Reveal>
+      </div>
+    </main>
   );
 }
