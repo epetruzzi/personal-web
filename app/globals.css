@@ -11,7 +11,7 @@
 :root {
   --muted: oklch(0.97 0 0);
   --card: oklch(1 0 0);
-  --accent: oklch(0.97 0 0); /* acento sobrio */
+  --accent: oklch(68.037% 0.09731 268.405); /* acento sobrio */
   --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
   --background: oklch(1 0 0);

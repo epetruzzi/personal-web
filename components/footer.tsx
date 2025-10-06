@@ -6,7 +6,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 export default function Footer() {
      const year = new Date().getFullYear();
   return (
-    <footer className="w-full backdrop-blur text-sm text-muted py-3 px-6 flex items-center justify-center gap-4 fixed bottom-0 left-0 z-50">
+    <footer className="w-full backdrop-blur text-sm  py-3 px-6 flex items-center justify-center gap-4 fixed bottom-0 left-0 z-50">
       <span className="select-none">© {year}</span>
 
       {/* Mail */}

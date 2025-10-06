@@ -29,20 +29,21 @@ export default function WelcomePage() {
   };
 
   const handleStart = () => {
-    // Marcar campos y validar
-      if (!displayName) setTouchedName(true);
-  if (!mode) setTouchedMode(true);
-  if (!displayName || !mode) return;
+    // Validación
+    if (!displayName) setTouchedName(true);
+    if (!mode) setTouchedMode(true);
+    if (!displayName || !mode) return;
 
-  setName(displayName);
-  router.push("/home");
+    setName(displayName);
+    router.push("/home");
   };
 
   return (
     <main className="relative grid min-h-dvh place-items-center overflow-hidden">
+      {/* Glow sutil de fondo (no reactivo por ahora) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-40"
+        className="pointer-events-none absolute inset-0 opacity-40 -z-10"
         style={{
           background:
             theme === "neon"
@@ -69,7 +70,7 @@ export default function WelcomePage() {
 
         <Reveal delay={0.06}>
           <h1 className="mt-1 text-4xl md:text-5xl font-semibold leading-[1.1] text-balance">
-            Ingresá tu nombre y disfruta una <span className="accent">experiencia personalida</span>
+            Ingresá tu nombre y disfrutá una <span className="accent">experiencia personalizada</span>
           </h1>
         </Reveal>
 
@@ -96,10 +97,12 @@ export default function WelcomePage() {
 
             <p
               id="name-help"
-              className={`mt-2 text-xs ${touchedName && !displayName ? "text-red-500" : "text-muted"}`}
+              className={`mt-2 text-xs ${touchedName && !displayName ? "text-red-500" : "text-neutral-500"}`}
               aria-live="polite"
             >
-              {touchedName && !displayName ? "Escribí tu nombre para continuar." : "Podés cambiarlo más adelante."}
+              {touchedName && !displayName
+                ? "Escribí tu nombre para continuar."
+                : "Podés cambiarlo más adelante."}
             </p>
           </div>
         </Reveal>
@@ -142,7 +145,7 @@ export default function WelcomePage() {
           </div>
         </Reveal>
 
-        {/* CTA: INICIAR VIAJE (solo aparece cuando está listo) */}
+        {/* CTA: INICIAR VIAJE */}
         <Reveal delay={0.30}>
           <div className="mt-8">
             {ready ? (
@@ -159,7 +162,6 @@ export default function WelcomePage() {
               <button
                 className="btn px-6 py-3 rounded-2xl opacity-60 cursor-not-allowed"
                 onClick={() => {
-                  // si hacen click igual, marcamos qué falta
                   if (!displayName) setTouchedName(true);
                   if (!mode) setTouchedMode(true);
                 }}
@@ -172,7 +174,7 @@ export default function WelcomePage() {
         </Reveal>
 
         <Reveal delay={0.36}>
-          <p className="mt-6 text-xs text-muted">
+          <p className="mt-6 text-xs text-neutral-500">
             *Las animaciones serán iguales en ambos. Luego podrás activar música con controles.
           </p>
         </Reveal>
